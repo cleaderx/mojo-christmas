@@ -40,7 +40,7 @@ function paradeFrame(t){
  a.save();a.globalAlpha=Math.min(1,h*4);a.fillStyle="rgba(5,8,22,.52)";a.beginPath();a.ellipse(x,y-3,r*(1-.29*h),4,0,0,tau);a.fill();a.restore();
  a.save();a.translate(x,y-lift);a.rotate(.062*S(tau*u)*(dir===1?-1:1));a.translate(-x,-y);
  a.clip(path);let img=v.readyState>=2?v:still;
- if(img===v||still.naturalWidth)a.drawImage(img,0,0,img.videoWidth||img.naturalWidth||1672,img.videoHeight||img.naturalHeight||940,-390,-665,1672,940);
+ if(img===v||still.naturalWidth)a.drawImage(img,0,0,1672,940,-390,-665,1672,940);
  a.restore();
  ctx.globalAlpha=h*.7;halo(j,665+y-3,19,i%2?'#ffcd68':'#85dbff');
  for(let k=-1;k<=1;k+=2)spark(j+k*(r*.75+5*h),665+y-5-13*h,6*h,i%2?gold:ice,h);
