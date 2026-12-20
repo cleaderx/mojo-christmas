@@ -10,7 +10,7 @@ let z=ctx.createRadialGradient(x,y,0,x,y,r);z.addColorStop(0,color);z.addColorSt
 function paint(now){
 requestAnimationFrame(paint);if(now-lastTime<31)return;
 if(!v.paused)clock+=Math.min(.15,(now-lastTime)/1000);lastTime=now;
-scene.hidden=!still.hidden;if(scene.hidden)return;
+actor.canvas.hidden=scene.hidden=!still.hidden;if(scene.hidden)return;
 let time=playingSong?track.currentTime:clock,t=time*Math.PI/8,p=playingSong?envelope[Math.floor(time*30)]||0:.28+.22*Math.cos(t*7);
 ctx.clearRect(0,0,1672,940);ctx.globalCompositeOperation='lighter';
 for(let side=0;side<2;side++)for(let i=0;i<5;i++){
@@ -25,7 +25,7 @@ for(let j=1;j<=4;j++){let w=j*(i%2?12:7);ctx.globalAlpha=.35;ctx.beginPath();ctx
 ctx.restore();halo(x,y,40,'rgba('+rgb+',.7)');halo(x,y,7,'white')}
 halo(685,58,80,'rgba(255,201,93,'+(.15+.5*p)+')');
 ctx.globalCompositeOperation='source-over';
-let amount=.04+.96*(1-Math.exp(-clock/43));
+encore(time,p);let amount=.04+.96*(1-Math.exp(-clock/43));
 for(let [x,y,w,arc,ht,sl] of caps){
 let grad=ctx.createLinearGradient(0,y-ht*amount,0,y+5);grad.addColorStop(0,'#fff');grad.addColorStop(1,'#b4d1f4');
 ctx.fillStyle=grad;ctx.globalAlpha=Math.min(1,amount*5);ctx.beginPath();
