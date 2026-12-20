@@ -37,11 +37,11 @@ flakes.forEach(([x,y,d],i)=>{x+=60*Math.sin(t*2+i)+24*Math.cos(3*t+i);y=(y+time*
 ctx.globalAlpha=(.49+.14*Math.sin(4*t+i))*Math.min(1,y/85,(940-y)/85);if(d>4){ctx.globalAlpha*=.51;halo(x,y,d*1.6,'white')}else{ctx.beginPath();ctx.arc(x,y,d*.68,0,Math.PI*2);ctx.fillStyle='#f2faff';ctx.fill()}});
 ctx.globalAlpha=1}
 requestAnimationFrame(paint);
-track.src='night.m4a';track.preload='metadata';
+track.preload='none';
 $('sound').onclick=async()=>{
  if(playingSong){track.pause();playingSong=false;$('sound').textContent='开启原声';return}
  if(!still.hidden)$('mode').click();
- playingSong=true;track.currentTime=0;hit=-5;treeTap=-10;startWave=-10;clock=0;v.currentTime=0;start();
+ playingSong=true;if(!track.src)track.src='night-opt.m4a';track.currentTime=0;hit=-5;treeTap=-10;startWave=-10;clock=0;v.currentTime=0;start();
  try{await track.play();$('sound').textContent='关闭原声'}catch{playingSong=false;$('sound').textContent='重试原声'}
  show()
 };
