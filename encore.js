@@ -27,7 +27,7 @@ function friends(t,p){
  for(let j=0;j<2;j++){
  let x=j?756:1054,y=j?666:522;
  let u=t%11.6-1.9-j*1.31;
- let special=dt<2.4&&target===j;
+ let special=dt>=0&&dt<2.4&&target===j;
  if(special)u=dt-.08;
  let k=gate(u,0,.42,.127),both=gate((t+3.1*j)%13.33,7.1,7.42,.12);
  let w=j?8.2:20.4;
@@ -40,7 +40,7 @@ function friends(t,p){
  }
  // Each cupcake answers with a short trail of stars.
  let line=[[532,753],[589,714],[665,757],[748,778],[821,748],[877,717],[961,746],[1019,735],[1074,724],[1153,766],[1215,782]];
- let q=dt<3.4&&target===2?dt:(t-8+186.24)%186.24;
+ let q=dt>=0&&dt<3.4&&target===2?dt:(t-8+186.24)%186.24;
  for(let i=0;i<line.length;i++){
  let d=q%22-i*.205;if(d<0||d>1.1)continue;
  let [x,y]=line[i],a=S(d/1.1*Math.PI);ctx.globalAlpha=a;halo(x,y-8,33,'#ffc5639a');spark(x,y-35*d,13*a,gold,a)}
@@ -95,10 +95,10 @@ function finale(t){
  ctx.globalAlpha=a*(x>450&&x<1190?.36:.94);ctx.save();ctx.translate(x,y);ctx.rotate(i+t*1.8);ctx.fillStyle=[gold,ice,'#fff'][i%3];ctx.fillRect(-2,-6,4,12*C(t*3+i));ctx.restore()}
 }
 function encore(t,p){
- t%=186.24;lastScene=t;ctx.save();ctx.globalCompositeOperation='lighter';friends(t,p);seaWave(t,p);orbit(t,p);drones(t);rockets(t);finale(t);ctx.restore()
+ t%=186.24;lastScene=t;ctx.save();ctx.globalCompositeOperation='lighter';friends(t,p);hangFrame(t);paradeFrame(t);seaWave(t,p);orbit(t,p);drones(t);rockets(t);finale(t);ctx.restore()
 }
 c.addEventListener('click',e=>{
  if(!still.hidden||v.paused)return;let scale=Math.min(innerWidth/1672,innerHeight/940),x=(e.clientX-innerWidth/2)/scale+836,y=(e.clientY-innerHeight/2)/scale+470;
- let i=Math.hypot(x-1054,y-525)<134?0:Math.hypot(x-751,y-666)<66?1:y>724&&x>424&&x<1232?2:-1;
- if(i<0)return;e.stopImmediatePropagation();menu.hidden=true;hit=clock;target=i
+ let i=Math.hypot(x-1054,y-525)<134?0:Math.hypot(x-751,y-666)<66?1:y>710&&y<865&&x>394&&x<1245?2:-1;
+ if(i<0)return;e.stopImmediatePropagation();menu.hidden=true;hit=clock;target=i;if(i===2)triggerWave(x)
 },true)

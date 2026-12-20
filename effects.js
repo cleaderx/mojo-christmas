@@ -26,12 +26,12 @@ ctx.restore();halo(x,y,40,'rgba('+rgb+',.7)');halo(x,y,7,'white')}
 halo(685,58,80,'rgba(255,201,93,'+(.15+.5*p)+')');
 ctx.globalCompositeOperation='source-over';
 encore(time,p);let amount=.04+.96*(1-Math.exp(-clock/43));
-for(let [x,y,w,arc,ht,sl] of caps){
+for(let [idx,[x,y,w,arc,ht,sl]] of caps.entries()){ctx.save();if(capOffsets[idx])ctx.translate(...capOffsets[idx]);
 let grad=ctx.createLinearGradient(0,y-ht*amount,0,y+5);grad.addColorStop(0,'#fff');grad.addColorStop(1,'#b4d1f4');
 ctx.fillStyle=grad;ctx.globalAlpha=Math.min(1,amount*5);ctx.beginPath();
 for(let sign of [1,-1])for(let j=x-sign*w;sign*(j-x)<=w;j+=sign){
 let d=(j-x)/w,h=amount*Math.sqrt(Math.max(0,1-d*d))*(ht+1.6*Math.sin(.31*j)+.85*Math.cos(.64*j));ctx.lineTo(j,y+arc*d*d+sl*(j-x)+2+.75*Math.sin(.73*j)+(sign>0?-h:0))}
-ctx.fill()}
+ctx.fill();ctx.restore()}
 ctx.globalCompositeOperation='lighter';
 flakes.forEach(([x,y,d],i)=>{x+=60*Math.sin(t*2+i)+24*Math.cos(3*t+i);y=(y+time*940/16*(2+i%4))%940;
 ctx.globalAlpha=(.49+.14*Math.sin(4*t+i))*Math.min(1,y/85,(940-y)/85);if(d>4){ctx.globalAlpha*=.51;halo(x,y,d*1.6,'white')}else{ctx.beginPath();ctx.arc(x,y,d*.68,0,Math.PI*2);ctx.fillStyle='#f2faff';ctx.fill()}});
@@ -41,7 +41,7 @@ track.src='night.m4a';track.preload='metadata';
 $('sound').onclick=async()=>{
  if(playingSong){track.pause();playingSong=false;$('sound').textContent='开启原声';return}
  if(!still.hidden)$('mode').click();
- playingSong=true;track.currentTime=0;clock=0;v.currentTime=0;start();
+ playingSong=true;track.currentTime=0;hit=-5;treeTap=-10;startWave=-10;clock=0;v.currentTime=0;start();
  try{await track.play();$('sound').textContent='关闭原声'}catch{playingSong=false;$('sound').textContent='重试原声'}
  show()
 };
