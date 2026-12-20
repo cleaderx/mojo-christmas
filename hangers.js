@@ -55,11 +55,3 @@ function hangFrame(t){
  }
  a.restore()
 }
-c.addEventListener('click',e=>{
- if(!still.hidden||v.paused)return;
- const s=Math.min(innerWidth/1672,innerHeight/940),x=(e.clientX-innerWidth/2)/s+401,y=(e.clientY-innerHeight/2)/s+400;
- let best=36,index=-1;
- hangers.forEach((o,i)=>{let d=Math.hypot(x-o.x,y-o.cy);if(d<best){best=d;index=i}});
- if(index<0)return;
- e.stopImmediatePropagation();tapped=index;treeTap=clock;menu.hidden=true
-},true)

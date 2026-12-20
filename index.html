@@ -15,5 +15,5 @@ $('full').onclick=async()=>{try{if(document.fullscreenElement)await document.exi
 document.onfullscreenchange=()=>{$('full').textContent=document.fullscreenElement?'退出全屏':'全屏';menu.hidden=true};
 function resize(){c.width=innerWidth/2;c.height=innerHeight/2;g.setTransform(.5,0,0,.5,0,0)}onresize=resize;resize();
 function draw(t){g.clearRect(0,0,c.width,c.height);particles=particles.filter(p=>t-p.t<1400);for(let p of particles){let u=Math.max(0,(t-p.t)/1400),d=1-Math.exp(-4*u);g.globalAlpha=(1-u)**1.5;g.fillStyle=p.col;g.beginPath();g.arc(p.x+p.dx*d,p.y+p.dy*d+105*u*u,2.1-u,0,7);g.fill()}if(particles.length)requestAnimationFrame(draw)}
-c.onclick=e=>{if(menu.hidden)show();else menu.hidden=true;if(!still.hidden)return;if(v.paused){show();return}if(!particles.length)requestAnimationFrame(draw);for(let i=0;i<90;i++){let l=Math.min(c.width,c.height)*(.04+.18*Math.random());particles.push({x:e.clientX,y:e.clientY,dx:l*Math.cos(i*2.4),dy:l*Math.sin(i*2.4),t:performance.now(),col:['#ffdf92','#aefaff','#fff'][i%3]})}};
+c.onclick=()=>{if(menu.hidden)show();else menu.hidden=true};
 const track=$('music');</script><script src="encore.js"></script><script src="wave.js"></script><script src="hangers.js"></script><script src="effects.js"></script><script>start();show()</script></html>

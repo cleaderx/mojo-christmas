@@ -97,8 +97,3 @@ function finale(t){
 function encore(t,p){
  t%=186.24;lastScene=t;ctx.save();ctx.globalCompositeOperation='lighter';friends(t,p);hangFrame(t);paradeFrame(t);seaWave(t,p);orbit(t,p);drones(t);rockets(t);finale(t);ctx.restore()
 }
-c.addEventListener('click',e=>{
- if(!still.hidden||v.paused)return;let scale=Math.min(innerWidth/1672,innerHeight/940),x=(e.clientX-innerWidth/2)/scale+836,y=(e.clientY-innerHeight/2)/scale+470;
- let i=Math.hypot(x-1054,y-525)<134?0:Math.hypot(x-751,y-666)<66?1:y>710&&y<865&&x>394&&x<1245?2:-1;
- if(i<0)return;e.stopImmediatePropagation();menu.hidden=true;hit=clock;target=i;if(i===2)triggerWave(x)
-},true)

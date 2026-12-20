@@ -46,6 +46,6 @@ async function load(){imgs=await Promise.all(raw.map(src=>new Promise(ok=>{let m
 $('file').onchange=async e=>{try{let list=[];for(let f of [...e.target.files].slice(0,7)){let m=new Image;m.src=URL.createObjectURL(f);await m.decode();let a=document.createElement('canvas'),s=512/Math.max(m.width,m.height);a.width=m.width*s;a.height=m.height*s;a.getContext('2d').drawImage(m,0,0,a.width,a.height);list.push(a.toDataURL());URL.revokeObjectURL(m.src)}if(list.length){raw=list;await load()}}catch{alert('请换用 PNG 或 JPG 图片')}};
 $('save').onclick=()=>{$('data').textContent=JSON.stringify(raw);let a=document.createElement('a');a.download='Mayday-Christmas.html';a.href=URL.createObjectURL(new Blob(['<!doctype html>'+document.documentElement.outerHTML],{type:'text/html'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)};
 $('full').onclick=()=>{document.body.classList.add('clean');document.documentElement.requestFullscreen?.().catch(()=>{})};
-c.onclick=e=>{if(document.body.classList.contains('clean')&&e.clientY<80){document.body.classList.remove('clean');if(document.fullscreenElement)document.exitFullscreen();return}fire.push({x:e.clientX,y:e.clientY,t:performance.now()/1000})};
+c.onclick=e=>{if(document.body.classList.contains('clean')&&e.clientY<80){document.body.classList.remove('clean');if(document.fullscreenElement)document.exitFullscreen();return}};
 document.onfullscreenchange=()=>{if(!document.fullscreenElement)document.body.classList.remove('clean')};onresize=init;init();load();requestAnimationFrame(frame)
 </script></html>
