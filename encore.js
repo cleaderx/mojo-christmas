@@ -1,7 +1,7 @@
 // All coordinates follow the 1672 × 940 stage. The audio clock drives every cue.
 const tau=2*Math.PI, S=Math.sin,C=Math.cos,clamp=x=>Math.max(0,Math.min(1,x)),ease=x=>clamp(x)**2*(3-2*clamp(x));
 const gate=(t,a,b,d=1)=>ease((t-a)/d)*ease((b-t)/d);
-const actor=$('actor').getContext('2d'),gold='#ffe296',ice='#88ebff',rose='#ff9aaa';
+const actor=$('actor').getContext('2d');actor.scale(.5,.5),gold='#ffe296',ice='#88ebff',rose='#ff9aaa';
 let hit=-5,target=0,lastScene=0;
 function spark(x,y,r,col,alpha=1){
  ctx.globalAlpha=clamp(alpha);ctx.fillStyle=col;ctx.beginPath();
@@ -18,7 +18,7 @@ function wink(x,y,r,k,rot){
  fill.addColorStop(0,'#ff7105');fill.addColorStop(.72,'#ff7207');fill.addColorStop(1,'rgba(255,114,7,0)');
  a.fillStyle=fill;a.beginPath();a.ellipse(0,0,r*1.6,r*1.8,0,0,tau);a.fill();
  if(k<.89&&v.readyState>=2){
- a.save();a.rotate(-rot);let w=2*r,h=2.45*r;a.drawImage(v,x-r,y-h/2,w,h,-r,-h*(1-k)/2,w,h*(1-k));a.restore()}
+ a.save();a.rotate(-rot);let w=2*r,h=2.45*r;let vs=(v.videoWidth||1672)/1672;a.drawImage(v,(x-r)*vs,(y-h/2)*vs,w*vs,h*vs,-r,-h*(1-k)/2,w,h*(1-k));a.restore()}
  a.globalAlpha=ease((k-.55)/.34);a.strokeStyle='#361b21';a.lineWidth=r*.21;a.lineCap='round';a.beginPath();a.moveTo(-r*.64,2);a.quadraticCurveTo(0,-r*.55,r*.64,2);a.stroke();a.restore()
 }
 function friends(t,p){

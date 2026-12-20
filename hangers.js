@@ -50,7 +50,7 @@ function hangFrame(t){
   if(cap>=0)capOffsets[cap]=[-tilt*(caps[cap][1]-70-y),-lift];
   a.save();a.fillStyle='#121b14';a.fill(path);a.restore();
   a.save();a.translate(x,y-lift);a.rotate(tilt);a.translate(-x,-y);
-  a.clip(path);a.drawImage(v,0,0,1672,940,-435,-70,1672,940);a.restore();
+  a.clip(path);a.drawImage(v,0,0,v.videoWidth||1672,v.videoHeight||940,-435,-70,1672,940);a.restore();
   if(reply>.01||relay>.01)spark(435+x+24,70+cy-17-lift,8*Math.max(reply,relay),gold)
  }
  a.restore()
