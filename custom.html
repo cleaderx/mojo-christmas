@@ -1,0 +1,51 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>五月天 · 蓝色圣诞夜</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#02081e;color:#fff8df;font:16px system-ui;overflow:hidden}canvas{position:fixed;width:100%;height:100%;inset:0}header,main,nav{position:fixed;left:6vw}header{top:7%;font:bold 17px Arial;letter-spacing:5px}header small{display:block;color:#94cfff;font:11px system-ui;letter-spacing:4px;margin-top:8px}main{top:29%;pointer-events:none}h1{font:italic min(8vw,14vh)/.9 Georgia,serif;letter-spacing:-.05em;margin:0;text-shadow:0 0 28px #4893fb77}p{letter-spacing:.3em;font-size:clamp(13px,1.6vw,28px);margin:4vh 0;color:#bfe5ff}nav{bottom:8%;display:flex;gap:10px}button,label{font:15px system-ui;cursor:pointer;padding:11px 18px;border:1px solid #bedfff66;border-radius:30px;background:#0c2346db;color:white}label{background:#ffe6ac;color:#182345}button:hover,label:hover{filter:brightness(1.3)}.clean nav,.clean header{display:none}input{display:none}#help{position:fixed;right:5%;top:6%;font:13px system-ui;color:#baddff;letter-spacing:2px}.clean #help{display:none}@media(max-aspect-ratio:1/1){main{top:10%;left:0;text-align:center;width:100%}h1{font-size:min(11vw,8vh)}br{display:none}p{margin:1.5vh}header{top:3%;font-size:13px}header small{display:none}#help{top:3%;font-size:11px}nav{bottom:3%;left:0;justify-content:center;width:100%;gap:5px}button,label{font-size:13px;padding:10px}}
+</style>
+<canvas id="sky"></canvas><header>MAYDAY<small>五月天 · 12 / 25</small></header><main><h1>Merry <br>Christmas</h1><p>今夜，蓝色的五月天</p></main><div id="help">触屏放烟花 · 全屏时点顶部退出</div>
+<nav><button onclick="location.href='./'">壁纸</button><label>＋ 挂玩偶<input id="file" type="file" multiple accept="image/*"></label><button id="save">保存此版</button><button id="full">全屏展示</button></nav>
+<script id="data" type="application/json">[]</script>
+<script>
+const $=s=>document.getElementById(s),c=$('sky'),g=c.getContext('2d'),b=document.createElement('canvas'),q=b.getContext('2d'),tau=Math.PI*2;
+let W,H,X,Y,S,seed,lights,snow,fire=[],imgs=[],raw=JSON.parse($('data').textContent);
+const r=()=> (seed=seed*16807%2147483647)/2147483647;
+function dot(a,x,y,d,col){a.fillStyle=col;a.beginPath();a.arc(x,y,d,0,tau);a.fill()}
+function glow(a,x,y,d,col){let z=a.createRadialGradient(x,y,0,x,y,d);z.addColorStop(0,col);z.addColorStop(1,col.slice(0,7)+'00');dot(a,x,y,d,z)}
+function star(a,x,y,d,n=5){a.beginPath();for(let i=0;i<n*2;i++){let t=i*Math.PI/n,l=i%2?d*.42:d;a.lineTo(x+l*Math.sin(t),y-l*Math.cos(t))}a.closePath();a.fillStyle='#ffdf91';a.fill()}
+function line(x,y,u,v,col,w){q.beginPath();q.moveTo(x,y);q.lineTo(u,v);q.strokeStyle=col;q.lineWidth=w;q.stroke()}
+function init(){
+W=innerWidth;H=innerHeight;let k=Math.min(2,devicePixelRatio,2100/W);b.width=c.width=W*k;b.height=c.height=H*k;q.scale(k,k);g.scale(k,k);
+let tall=W<=H;X=W*(tall?.5:.68);S=Math.min(H*(tall?.63:.81),W*(tall?1.12:.72));Y=H*(tall?.565:.49)-S*.5;seed=521;lights=[];snow=[];
+q.fillStyle='#02091e';q.fillRect(0,0,W,H);glow(q,X,Y+.6*S,S,'#1157b8ce');glow(q,W*.12,H*.93,W*.6,'#08388d88');
+for(let i=0;i<500;i++)dot(q,r()*W,r()*H,r()*1.15,'#c4eaff88');
+for(let i=0;i<2000;i++){let x=r()*W,y=H*(.77+.28*r()+.06*Math.sin(x/W*Math.PI)),l=r()**4*H*.035;line(x,y,x+l*(r()-.5),y-l,'#389aff88',1+r()*2);if(i%6==0)glow(q,x,y,2+r()*10,'#64caff99')}
+q.save();q.translate(X,Y);q.scale(S/1000,S/1000);q.lineCap='round';
+for(let j=0;j<8;j++){let y=74+j*103,w=65+j*45;
+for(let i=0;i<900;i++){let f=r(),x=(r()*2-1)*w*f,h=y+f*181-32*(x/w)**2;
+line(x,h,x+x*.11+(r()-.5)*20,h+12+r()*33,['#031939','#073269','#105483','#0d4779','#1e72ae','#428bb3'][i%6],1+r()*5);
+if(i%2)dot(q,x,h,r()*3,'#8ddaffaa')}
+for(let i=0;i<50;i++){let x=(r()*2-1)*w,h=y+175-45*(x/w)**2;lights.push([x,h,r()*6]);glow(q,x,h,18,'#ffbb4177');dot(q,x,h,2+r()*2,'#fff1bb')}
+}
+for(let i=0;i<440;i++){let t=i/440,a=t*32,x=(50+t*345)*Math.sin(a),y=130+t*858+30*Math.cos(a);if(Math.cos(a)<-.22)continue;glow(q,x,y,15,'#ffe09899');dot(q,x,y,3,'#ffefc7')}
+for(let i=0;i<100;i++){let y=170+r()*810,x=(r()*2-1)*y*.39,d=5+r()*14;dot(q,x,y,d,i%3?'#0762ca':'#db952f');glow(q,x-d*.32,y-d*.4,d,'#ffffffee');dot(q,x-d*.32,y-d*.4,d*.18,'white')}
+glow(q,0,62,138,'#ffbb44df');star(q,0,62,68);star(q,0,62,45);q.fillStyle='#fffadc';q.fill();
+[[0,287],[-109,488],[115,515],[-228,755],[12,715],[231,812],[ -75,909]].forEach(([x,y],i)=>{
+q.save();q.translate(x,y);q.rotate((i%2?1:-1)*.13);line(0,-122,0,-50,'#ffe2a2',3);
+q.shadowColor='#000b';q.shadowBlur=14;dot(q,0,0,77,'#ffe7aa');q.shadowBlur=0;dot(q,0,0,72,'#10275b');
+if(imgs.length){let m=imgs[i%imgs.length],s=144/Math.max(m.width,m.height);q.clip();q.drawImage(m,-m.width*s/2,-m.height*s/2,m.width*s,m.height*s)}
+else if(i===4){q.fillStyle='#fff2ca';q.font='bold 28px Arial';q.textAlign='center';q.fillText('MAYDAY',0,9)}
+else{let col=['#ffe3b6','#d8eeff','#eca975','#ffe9cb','#ddd','#c8e2ff','#ffe8a6'][i];for(let a of [-1,1]){dot(q,a*36,-31,20,col);dot(q,a*36,-31,11,'#e9a38e')}dot(q,0,0,49,col);for(let a of [-1,1]){dot(q,a*19,-4,5,'#241937');dot(q,a*31,10,6,'#ffabaa')}dot(q,0,14,15,'#fff6e5');dot(q,0,9,6,'#432839');line(-33,40,32,40,i%2?'#ef4352':'#2588dc',16);star(q,16,40,9)}
+q.restore()});
+q.restore();for(let i=0;i<155;i++)snow.push([r()*W,r()*H,1+r()*2,r()*6])
+}
+function frame(ms){let t=ms/1000;g.drawImage(b,0,0,W,H);
+for(let [x,y,p] of lights){if(Math.sin(t*2+p+x)>.82)glow(g,X+x*S/1000,Y+y*S/1000,9,'#ffedbebb')}
+for(let [x,y,d,p] of snow)dot(g,x+14*Math.sin(t+p),(y+t*d*12)%H,d*.7,'#ffffffaa');
+fire=fire.filter(o=>t-o.t<1.6);for(let o of fire){let a=t-o.t;g.globalAlpha=Math.max(0,1-a/1.6);for(let i=0;i<65;i++){let l=(1-Math.exp(-2*a))*S*(.08+.13*(i%7)/7);dot(g,o.x+l*Math.cos(i*2.4),o.y+l*Math.sin(i*2.4)+48*a*a,2,i%2?'#ffdf85':'#a0eeff')}}g.globalAlpha=1;requestAnimationFrame(frame)}
+async function load(){imgs=await Promise.all(raw.map(src=>new Promise(ok=>{let m=new Image;m.onload=()=>ok(m);m.src=src})));init()}
+$('file').onchange=async e=>{try{let list=[];for(let f of [...e.target.files].slice(0,7)){let m=new Image;m.src=URL.createObjectURL(f);await m.decode();let a=document.createElement('canvas'),s=512/Math.max(m.width,m.height);a.width=m.width*s;a.height=m.height*s;a.getContext('2d').drawImage(m,0,0,a.width,a.height);list.push(a.toDataURL());URL.revokeObjectURL(m.src)}if(list.length){raw=list;await load()}}catch{alert('请换用 PNG 或 JPG 图片')}};
+$('save').onclick=()=>{$('data').textContent=JSON.stringify(raw);let a=document.createElement('a');a.download='Mayday-Christmas.html';a.href=URL.createObjectURL(new Blob(['<!doctype html>'+document.documentElement.outerHTML],{type:'text/html'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)};
+$('full').onclick=()=>{document.body.classList.add('clean');document.documentElement.requestFullscreen?.().catch(()=>{})};
+c.onclick=e=>{if(document.body.classList.contains('clean')&&e.clientY<80){document.body.classList.remove('clean');if(document.fullscreenElement)document.exitFullscreen();return}fire.push({x:e.clientX,y:e.clientY,t:performance.now()/1000})};
+document.onfullscreenchange=()=>{if(!document.fullscreenElement)document.body.classList.remove('clean')};onresize=init;init();load();requestAnimationFrame(frame)
+</script></html>
